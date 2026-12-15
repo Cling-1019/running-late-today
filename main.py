@@ -1,21 +1,25 @@
-"""running-late-today: writes the entry line to entry.txt and echoes it."""
+"""One-line alibi involving a very judgmental navigation voice."""
 
 import os
 
-LINE = (
-    "I'm running late because my bus arrived on time for once and I didn't "
-    'trust it, so I waited for the next one to confirm the timetable was not '
-    'real.'
-)
+
+def reason_for_delay():
+    culprit = "my GPS"
+    offence = "said 'recalculating' with such disappointment"
+    consequence = "that I had to pull over and apologize to it first"
+    return f"I'm late because {culprit} {offence} {consequence}."
 
 
-def main() -> None:
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+def emit(text):
+    text = " ".join(text.split())  # keep the alibi to exactly one line
+    if len(text) > 200:
+        raise ValueError("late excuse exceeds the 200-char limit")
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(target_dir, exist_ok=True)
+    entry_path = os.path.join(target_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as stream:
+        stream.write(text)
+    print(text)
 
 
-if __name__ == "__main__":
-    main()
+emit(reason_for_delay())
